@@ -1,0 +1,32 @@
+{
+  "mode": "configured",
+  "deployment": {
+    "chainId": 196,
+    "name": "X Layer",
+    "rpcUrl": "https://rpc.xlayer.tech",
+    "nativeCurrency": {
+      "name": "OKB",
+      "symbol": "OKB",
+      "decimals": 18
+    },
+    "contract": "0x61dd2F10Ef160be826544aAFE738391A94Fc98b3",
+    "contractCodeHash": "0x0d92654b1032bbbb40ebea29386f2772c72d1c37fcf19c78851103c2b27cfc83",
+    "token": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+    "tokenCodeHash": "0x4d9be648c5bf39973670d9f8b481d5d0b971e6a2db2deccc6b98cde21c5dd83e",
+    "decimals": 6,
+    "symbol": "USD₮0",
+    "termsProcessor": "0xB00f10BB4b2f32c561BF90e205e543d0a2395971",
+    "exampleTermsCircuit": 11,
+    "examplePlan": {
+      "id": 1,
+      "terms": "Unspent demo membership\nOne day of access for 0.30 USD₮0, on X Layer. No renewal.\nThe refund terms are TapeOut circuit #11. Leave within the first 5 hours 36 minutes and everything comes back. After that the merchant keeps what the time used has earned, and never less than 0.049963 USD₮0.\nA demonstration plan: it unlocks nothing of value."
+    }
+  },
+  "files": {
+    "index.html": "a301b7285e373953cce5a45c2bddf46e1549c237c4af20c8e4bc66c4453fe90b",
+    "app.html": "c90b18c8a29c69767ba0bb284d30e01121494cca0757f79e5ad71319f90354f0",
+    "exit.html": "eb8b8d533b9a430b0ab92f6d85b9492bcd74eb38f3077271b19137512c13ef3a",
+    "app.js": "8215b534ca6510eaab16231220cced1e57ef0c6934485504fd00c0c7a0982deb",
+    "style.css": "df58a253d9e3f6e5de60c7083edb710213efca6e9f72fddc71da39cfbd66c9f0"
+  }
+}

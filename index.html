@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><title>Unspent | Memberships you can leave with your money</title><meta name="description" content="A prepaid membership that pays the merchant as time passes. Cancel any time and take back what you have not used, without asking anyone."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#000" stroke-width="5.5"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#b0b0b0" stroke-width="5.5" pathLength="100" stroke-dasharray="33 100" transform="rotate(-90 12 12)"/></svg>Unspent</a>
+  <nav class="toplinks" aria-label="Main"><a href="#how">How it works</a><a href="#terms">The terms</a><a href="#merchants">For merchants</a><a class="btn quiet" href="app.html?preview=1">Example</a><a class="btn" href="app.html?connect=1">Connect wallet</a></nav>
+</header>
+<main id="main">
+  <section class="l-wrap l-hero">
+    <div>
+      <h1>Cancel any time. Take back what you haven’t used.</h1>
+      <p class="lead">A prepaid membership that pays the merchant as time passes. The rest stays yours.</p>
+      <div class="l-cta"><a class="btn" href="app.html?preview=1">Try the example</a><a class="btn quiet" href="#how">See how it works</a></div>
+      <ul class="l-chips"><li>Live on X Layer</li><li>Refund terms run as TapeOut circuits</li><li>No admin, no fee</li></ul>
+      <p class="l-status">A prototype, not audited. The example uses pretend money. Connecting a wallet uses the real contract on X Layer.</p>
+    </div>
+    <div class="l-try">
+      <div class="l-day"><b id="day-label">Day 10 of 30</b><span>30.00 paid for 30 days</span></div>
+      <div class="dial l-dial">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-yours" cx="100" cy="100" r="88" pathLength="100"/><circle class="ring-earned" id="arc" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="33.33 100"/><circle class="ring-ticks" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="0.7 2.6333" stroke-dashoffset="0.35"/></svg>
+        <div class="dial-core"><div class="amount" id="yours">20.00</div><span class="dial-note">still yours</span></div>
+      </div>
+      <label class="l-scrub" for="day">Drag to another day<input id="day" type="range" min="0" max="30" step="1" value="10" aria-label="Day of a 30-day membership that cost 30"></label>
+      <p class="l-earned"><span>Earned by the merchant so far</span><strong id="earned">10.00</strong></p>
+      <p class="l-say" id="say" role="status" aria-live="polite">Cancel today and 20.00 comes straight back to you.</p>
+    </div>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+    <marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b6b"/></marker>
+  </defs></svg>
+
+  <section class="l-band"><div class="l-wrap">
+    <h2>The problem with paying upfront.</h2>
+    <p class="intro">Once you have paid, the money is theirs. Pick the day you want out.</p>
+    <label class="scrub l-pick" for="vday"><span id="vday-label">You want out on day 10</span><input id="vday" type="range" min="0" max="30" step="1" value="10"></label>
+    <div class="l-versus">
+      <figure>
+        <figcaption>A usual prepaid membership</figcaption>
+        <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="You pay 30 to the merchant, who has all of it from day one. A refund means asking and waiting, whichever day it is.">
+          <rect rx="10" class="box" x="16" y="16" width="110" height="52"/><text class="b" x="71" y="47" text-anchor="middle">You</text>
+          <rect rx="10" class="box" x="274" y="16" width="110" height="52"/><text class="b" x="329" y="47" text-anchor="middle">Merchant</text>
+          <line class="ln" x1="126" y1="42" x2="266" y2="42" marker-end="url(#ah-ink)"/><text x="196" y="32" text-anchor="middle">you pay 30</text>
+          <rect class="ink" x="274" y="84" width="110" height="22"/><text class="s" x="384" y="126" text-anchor="end">has all 30, whatever the day</text>
+          <path class="ln dash" d="M329 140C329 214 71 214 71 80" marker-end="url(#ah-grey)"/>
+          <rect class="hole" x="176" y="172" width="48" height="44"/><text class="q" x="200" y="207" text-anchor="middle">?</text>
+          <text class="s" x="200" y="240" text-anchor="middle">A refund? You ask, and you wait.</text>
+        </svg>
+      </figure>
+      <figure>
+        <figcaption>With Unspent</figcaption>
+        <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="You pay 30 into a contract. The merchant receives only what has been earned by the day you choose. The rest is still yours and comes back whenever you say.">
+          <rect rx="10" class="box" x="10" y="16" width="92" height="52"/><text class="b" x="56" y="47" text-anchor="middle">You</text>
+          <rect rx="10" class="box" x="154" y="16" width="92" height="52"/><text class="b" x="200" y="47" text-anchor="middle">Contract</text>
+          <rect rx="10" class="box" x="298" y="16" width="92" height="52"/><text class="b" x="344" y="47" text-anchor="middle">Merchant</text>
+          <line class="ln" x1="102" y1="42" x2="146" y2="42" marker-end="url(#ah-ink)"/><text x="124" y="32" text-anchor="middle">30</text>
+          <line class="ln" x1="246" y1="42" x2="290" y2="42" marker-end="url(#ah-ink)"/><text id="v-earned" x="268" y="32" text-anchor="middle">10</text>
+          <rect class="blue" x="154" y="84" width="92" height="22"/><rect class="ink bar" id="v-bar" x="154" y="84" width="92" height="22" style="transform:scaleX(.3333)"/>
+          <text class="s" id="v-when" x="390" y="100" text-anchor="end">earned by day 10</text>
+          <path class="lnb" d="M215 108C215 206 56 206 56 80" marker-end="url(#ah-blue)"/>
+          <text class="tb" id="v-back" x="200" y="240" text-anchor="middle">20.00 is still yours. Back whenever you say.</text>
+        </svg>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="l-band" id="how"><div class="l-wrap">
+    <h2>How it works.</h2>
+    <div class="l-stage" data-switch data-state="1">
+      <div class="seg" role="group" aria-label="Steps"><button type="button" data-set="1" data-say="Pay once. The money goes into a contract, not to the merchant.">1. Pay</button><button type="button" data-set="2" data-say="The merchant earns as days pass. After 10 of 30 days, 10 is theirs.">2. Earn</button><button type="button" data-set="3" data-say="Away for a while? Pause, if the plan offers it. The meter stops and your days wait.">3. Pause</button><button type="button" data-set="4" data-say="Leave whenever you like. The unused 20 comes straight back to you.">4. Leave</button></div>
+      <svg class="dg stage" viewBox="0 0 400 232" role="img" aria-label="You pay into a contract. The merchant earns as days pass. You can pause. When you leave, the unused part comes back to you.">
+        <defs><marker id="st-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker><marker id="st-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker></defs>
+        <rect rx="10" class="box" x="8" y="40" width="90" height="52"/><text class="b" x="53" y="71" text-anchor="middle">You</text>
+        <rect rx="10" class="box" x="136" y="14" width="128" height="124"/><text class="b" x="200" y="40" text-anchor="middle">Contract</text>
+        <rect rx="10" class="box" x="302" y="40" width="90" height="52"/><text class="b" x="347" y="71" text-anchor="middle">Merchant</text>
+        <rect class="blue" x="150" y="58" width="100" height="24"/><rect class="ink bar" x="150" y="58" width="100" height="24" data-scale="1:0 2:0.3333 3:0.3333 4:0.3333"/>
+        <path class="hatch" data-on="3" d="M192 82l9-24M206 82l9-24M220 82l9-24M234 82l9-24"/>
+        <text class="s" x="200" y="108" text-anchor="middle" data-on="1">30 unspent</text><text class="s" x="200" y="108" text-anchor="middle" data-on="2">day 10: 10 earned</text><text class="s" x="200" y="108" text-anchor="middle" data-on="3">paused</text><text class="s" x="200" y="108" text-anchor="middle" data-on="4">20 unspent</text>
+        <g data-on="1"><line class="lnb" x1="98" y1="66" x2="128" y2="66" marker-end="url(#st-b)"/><text class="tb" x="116" y="54" text-anchor="middle">30</text></g>
+        <g data-on="2 4"><line class="ln" x1="264" y1="66" x2="294" y2="66" marker-end="url(#st-a)"/><text x="282" y="54" text-anchor="middle">10</text></g>
+        <g data-on="4"><path class="lnb" d="M200 138C200 208 53 208 53 102" marker-end="url(#st-b)"/><text class="tb" x="126" y="226" text-anchor="middle">20 comes back</text></g>
+      </svg>
+      <p class="caption" data-caption role="status" aria-live="polite">Pay once. The money goes into a contract, not to the merchant.</p>
+    </div>
+  </div></section>
+
+  <section class="l-band" id="terms"><div class="l-wrap">
+    <h2>The refund terms are a circuit. Run them before you pay.</h2>
+    <p class="intro">On this site a plan’s refund terms are stored as logic gates on TapeOut, on X Layer. Pick a shape and drag the day.</p>
+    <div class="l-reach">
+      <div class="l-card" id="shapes" data-switch data-state="steady">
+        <div class="seg" role="group" aria-label="Shape of the terms"><button type="button" data-set="steady" data-say="Steady: earned by the time you use.">Steady</button><button type="button" data-set="trial" data-say="A trial: leave in the first 7 days and everything comes back.">Trial</button><button type="button" data-set="minimum" data-say="A minimum: 5 is the merchant’s even if you leave at once.">Minimum</button><button type="button" data-set="blocks" data-say="Blocks: each quarter is earned only once you have used all of it.">Blocks</button></div>
+        <svg class="curve" viewBox="0 0 400 176" role="img" aria-label="How much the merchant has earned as the period goes by, for the chosen shape of terms.">
+          <rect class="back" x="44" y="22" width="340" height="128"/><polygon class="area" id="t-area" points=""/><path class="axis" d="M44 16V150H386"/>
+          <polyline class="limit" points="44,86 214,86 384,22"/><text class="zone-y" x="54" y="40">comes back</text><text class="zone-e" x="376" y="142" text-anchor="end">earned</text>
+          <text x="38" y="26" text-anchor="end">30</text><text x="38" y="154" text-anchor="end">0</text><text x="44" y="170">day 0</text><text x="386" y="170" text-anchor="end">day 30</text>
+          <polyline class="mine" id="t-line" points=""/><line class="pin-line" id="t-pin" x1="157" y1="22" x2="157" y2="150"/><circle class="pin-dot" id="t-dot" cx="157" cy="107" r="6"/>
+        </svg>
+        <label class="scrub" for="tday"><span id="tday-label">After 10 of 30 days</span><input id="tday" type="range" min="0" max="30" step="1" value="10"></label>
+        <svg class="flow" viewBox="0 0 400 118" aria-hidden="true"><path class="flow-e" id="t-pe" d="M104 59C190 59 200 27 286 27" stroke-width="9"/><path class="flow-y" id="t-py" d="M104 59C190 59 200 91 286 91" stroke-width="17"/><rect class="node" x="1" y="33" width="104" height="52" rx="12"/><text class="cap" x="53" y="54" text-anchor="middle">paid</text><text class="num" x="53" y="74" text-anchor="middle">30.00</text><rect class="node" x="286" y="3" width="113" height="48" rx="12"/><text class="cap" x="342.5" y="22" text-anchor="middle">merchant keeps</text><text class="num" id="t-earned" x="342.5" y="41" text-anchor="middle">10.00</text><rect class="node you" x="286" y="67" width="113" height="48" rx="12"/><text class="cap dark" x="342.5" y="86" text-anchor="middle">back to you</text><text class="num dark" id="t-back" x="342.5" y="105" text-anchor="middle">20.00</text></svg>
+        <p class="caption" data-caption role="status" aria-live="polite">Steady: earned by the time you use.</p>
+      </div>
+      <div>
+        <svg class="dg l-same" viewBox="0 0 400 150" role="img" aria-label="One terms circuit on TapeOut. This page runs it to draw the curve. The contract asks the same circuit when you cancel, so both get the same answer.">
+          <rect rx="10" class="box" x="120" y="6" width="160" height="46"/><text class="b" x="200" y="34" text-anchor="middle">Terms circuit</text>
+          <line class="ln" x1="160" y1="54" x2="96" y2="94" marker-end="url(#ah-ink)"/><line class="ln" x1="240" y1="54" x2="304" y2="94" marker-end="url(#ah-ink)"/>
+          <rect rx="10" class="box" x="4" y="98" width="176" height="46"/><text class="b" x="92" y="126" text-anchor="middle">This page draws it</text>
+          <rect rx="10" class="box" x="220" y="98" width="176" height="46"/><text class="b" x="308" y="126" text-anchor="middle">The contract pays it</text>
+          <text class="eq" x="200" y="131" text-anchor="middle">=</text>
+        </svg>
+        <ul class="facts l-rules">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 12h7l9-6" stroke-dasharray="3 3"/><path d="M4 18h16"/></svg><span>Never more than the time used, or half the price <small>the dashed line</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19V5m0 0l12 3-12 4"/></svg><span>The whole price only at the very end</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M10 12h10m-3.5-3.5L20 12l-3.5 3.5"/></svg><span>A circuit that breaks counts as nothing more earned. You can still leave.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>One TapeOut processor, whose code can no longer change</span></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-band"><div class="l-wrap">
+    <h2>Who can reach the money.</h2>
+    <p class="intro">Rules in the contract, not promises in a policy. Pick who is asking.</p>
+    <div class="l-reach">
+      <div class="l-card" data-switch data-state="merchant">
+        <div class="seg" role="group" aria-label="Who is asking"><button type="button" data-set="merchant" data-say="The merchant can withdraw what has been earned, and nothing else.">The merchant</button><button type="button" data-set="anyone" data-say="Nobody else can reach any of it. No admin, no fee.">Anyone else</button><button type="button" data-set="you" data-say="You can take the unused part back whenever you like. No approval.">You</button></div>
+        <svg class="dg" viewBox="0 0 400 372" role="img" aria-label="The merchant can withdraw only the earned part. Nobody else can reach either part. You can take the unused part back without approval.">
+          <g data-lit="merchant"><rect rx="10" class="box" x="30" y="14" width="130" height="52"/><text class="b" x="95" y="45" text-anchor="middle">Merchant</text></g>
+          <g data-lit="anyone"><rect rx="10" class="box ghost" x="232" y="14" width="150" height="52"/><text class="b g" x="307" y="45" text-anchor="middle">Anyone else</text></g>
+          <rect rx="10" class="box" x="20" y="140" width="360" height="92"/><text class="s" x="368" y="160" text-anchor="end">The contract</text>
+          <rect class="ink" x="32" y="172" width="112" height="44"/><rect class="blue" x="144" y="172" width="224" height="44"/>
+          <text class="wi" x="88" y="199" text-anchor="middle">earned</text><text class="w" x="256" y="199" text-anchor="middle">unspent</text>
+          <g data-on="merchant"><line class="ln" x1="95" y1="170" x2="95" y2="74" marker-end="url(#ah-ink)"/><text x="84" y="118" text-anchor="end">can</text><text x="84" y="136" text-anchor="end">withdraw</text>
+            <line class="ln dash" x1="150" y1="68" x2="208" y2="166"/><path class="x" d="M168 104l22 22M190 104l-22 22"/><text x="202" y="110">cannot touch</text></g>
+          <g data-on="anyone"><line class="ln dash" x1="280" y1="68" x2="100" y2="166"/><path class="x" d="M172 104l22 22M194 104l-22 22"/><line class="ln dash" x1="320" y1="68" x2="290" y2="166"/><path class="x" d="M294 104l22 22M316 104l-22 22"/></g>
+          <g data-lit="you"><rect rx="10" class="box" x="191" y="308" width="130" height="52"/><text class="b" x="256" y="339" text-anchor="middle">You</text></g>
+          <g data-on="you"><line class="lnb" x1="256" y1="234" x2="256" y2="300" marker-end="url(#ah-blue)"/><text class="tb" x="244" y="266" text-anchor="end">back to you,</text><text class="tb" x="244" y="284" text-anchor="end">no approval</text></g>
+        </svg>
+        <p class="caption" data-caption role="status" aria-live="polite">The merchant can withdraw what has been earned, and nothing else.</p>
+      </div>
+      <div class="l-board">
+        <div><h3>A merchant can</h3><ul><li>Withdraw what has been earned</li><li>Set a minimum charge, up to half the price</li><li>Decide whether members may pause</li><li>Offer a trial with a full refund</li><li>Stop selling a plan</li></ul></div>
+        <div class="no"><h3>A merchant cannot</h3><ul><li>Touch the unused balance</li><li>Block or delay a cancellation</li><li>Change the price or terms afterwards</li></ul></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-band"><div class="l-wrap l-two">
+    <div data-switch data-state="down">
+      <h2>If the merchant’s site goes down, your exit still works.</h2>
+      <div class="seg" role="group" aria-label="The merchant’s site"><button type="button" data-set="up" data-say="Normally you cancel from the merchant’s site.">Site up</button><button type="button" data-set="down" data-say="Site gone? The exit page talks to the contract directly.">Site down</button></div>
+      <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="If the merchant’s site is offline, you use the exit page, which talks to the contract directly, and your unused balance comes back.">
+        <rect rx="10" class="box" x="10" y="96" width="84" height="50"/><text class="b" x="52" y="126" text-anchor="middle">You</text>
+        <g data-on="up"><rect rx="10" class="box" x="258" y="10" width="132" height="54"/><text class="b" x="324" y="42" text-anchor="middle">Merchant’s site</text>
+          <line class="ln" x1="96" y1="104" x2="250" y2="44" marker-end="url(#ah-ink)"/><line class="ln" x1="340" y1="66" x2="340" y2="172" marker-end="url(#ah-ink)"/></g>
+        <g data-on="down"><rect rx="10" class="box ghost" x="258" y="10" width="132" height="54"/><text class="b g" x="324" y="34" text-anchor="middle">Merchant’s site</text><text class="s" x="324" y="52" text-anchor="middle">offline</text>
+          <line class="ln dash" x1="96" y1="104" x2="252" y2="42"/><path class="x" d="M163 62l22 22M185 62l-22 22"/>
+          <path class="ln" d="M52 148C52 205 90 205 132 205" marker-end="url(#ah-ink)"/><line class="ln" x1="250" y1="205" x2="282" y2="205" marker-end="url(#ah-ink)"/></g>
+        <g data-lit="down"><rect rx="10" class="box" x="140" y="180" width="110" height="50"/><text class="b" x="195" y="210" text-anchor="middle">Exit page</text></g>
+        <rect rx="10" class="box" x="290" y="180" width="100" height="50"/><text class="b" x="340" y="210" text-anchor="middle">Contract</text>
+        <path class="lnb" d="M300 178C270 122 200 122 102 122" marker-end="url(#ah-blue)"/>
+        <text class="tb" x="212" y="112" text-anchor="middle">your unused balance</text>
+      </svg>
+      <p class="caption" data-caption role="status" aria-live="polite">Site gone? The exit page talks to the contract directly.</p>
+      <div class="l-cta"><a class="btn quiet" href="exit.html?preview=1">Open the exit page</a></div>
+    </div>
+    <div id="merchants">
+      <h2>For merchants: paid as you deliver.</h2>
+      <svg class="dg" viewBox="0 0 400 250" role="img" aria-label="A chart of what a merchant can withdraw over 30 days. Paid upfront, all 30 is available on day one. With Unspent it rises steadily from nothing to 30 by day 30.">
+        <path class="ln" d="M44 24V196H388"/>
+        <text x="36" y="40" text-anchor="end">30</text><text x="36" y="200" text-anchor="end">0</text>
+        <text class="s" x="44" y="218">day 1</text><text class="s" x="388" y="218" text-anchor="end">day 30</text>
+        <line class="ln dash" x1="44" y1="36" x2="388" y2="36"/><text class="s" x="56" y="56">paid upfront: all 30 on day one</text>
+        <line class="lnk" x1="44" y1="196" x2="388" y2="36"/>
+        <text class="b" x="380" y="150" text-anchor="end">with Unspent</text><text class="s" x="380" y="168" text-anchor="end">yours to withdraw as it is earned</text>
+      </svg>
+      <p class="caption">You earn as time passes, and offer a refund customers can check for themselves.</p>
+      <div class="l-cta"><a class="btn quiet" href="app.html?preview=1&amp;view=merchant">Create an example plan</a></div>
+    </div>
+  </div></section>
+
+  <section class="l-band"><div class="l-wrap">
+    <h2>What it does not promise.</h2>
+    <ul class="l-limits">
+      <li><strong>It does not judge the service.</strong>Payment follows time, not quality.</li>
+      <li><strong>It cannot take back a download.</strong>It suits ongoing access, not one-off files.</li>
+      <li><strong>It is not audited.</strong>It depends on the contract, the token and the network working.</li>
+      <li><strong>It is a prototype.</strong>The example moves no real money. A connected wallet does.</li>
+    </ul>
+  </div></section>
+</main>
+<footer class="l-wrap l-foot"><span>Unspent. A membership experiment for X Layer.</span><span>Prototype, unaudited.</span></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, price = 30, days = 30;
+
+  // The dial at the top.
+  var day = $('day');
+  function show() {
+    var d = Number(day.value), earned = price * d / days, yours = price - earned, part = d / days * 100;
+    $('day-label').textContent = 'Day ' + d + ' of ' + days;
+    $('arc').setAttribute('stroke-dasharray', part.toFixed(2) + ' 100');
+    day.style.setProperty('--p', part.toFixed(2) + '%');
+    $('earned').textContent = earned.toFixed(2);
+    $('yours').textContent = yours.toFixed(2);
+    $('say').textContent = d >= days ? 'The period is over. The merchant has earned all of it.'
+      : d === 0 ? 'Cancel on day one and all 30.00 comes back to you.'
+      : 'Cancel today and ' + yours.toFixed(2) + ' comes straight back to you.';
+  }
+  day.addEventListener('input', show); show();
+
+  // Paying upfront, two ways: the usual one never changes, whichever day is chosen.
+  var vday = $('vday');
+  function versus() {
+    var d = Number(vday.value), earned = price * d / days, back = price - earned;
+    vday.style.setProperty('--p', (d / days * 100).toFixed(2) + '%');
+    $('vday-label').textContent = 'You want out on day ' + d;
+    $('v-earned').textContent = earned.toFixed(0);
+    $('v-bar').style.transform = 'scaleX(' + (d / days).toFixed(4) + ')';
+    $('v-when').textContent = 'earned by day ' + d;
+    $('v-back').textContent = back > 0 ? back.toFixed(2) + ' is still yours. Back whenever you say.' : 'The period is over. All of it has been earned.';
+  }
+  vday.addEventListener('input', versus); versus();
+
+  // Anything with buttons that switch a drawing between states.
+  function apply(box, state) {
+    box.setAttribute('data-state', state);
+    var each = function (selector, fn) { Array.prototype.forEach.call(box.querySelectorAll(selector), fn); };
+    var has = function (el, name) { return el.getAttribute(name).split(' ').indexOf(state) >= 0; };
+    each('[data-set]', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === state)); });
+    each('[data-on]', function (el) { el.classList.toggle('is-on', has(el, 'data-on')); });
+    each('[data-lit]', function (el) { el.classList.toggle('is-lit', has(el, 'data-lit')); });
+    each('[data-scale]', function (el) { el.getAttribute('data-scale').split(' ').forEach(function (pair) { var p = pair.split(':'); if (p[0] === state) el.style.transform = 'scaleX(' + p[1] + ')'; }); });
+    var chosen = box.querySelector('[data-set="' + state + '"]'), caption = box.querySelector('[data-caption]');
+    if (chosen && caption) caption.textContent = chosen.getAttribute('data-say') || '';
+    if (box.id === 'shapes') terms();
+  }
+
+  // The terms as a chart: four example shapes for 30 paid for 30 days.
+  var shapes = {
+    steady: function (d) { return d; },
+    trial: function (d) { return d < 7 ? 0 : d; },
+    minimum: function (d) { return Math.max(5, d); },
+    blocks: function (d) { return Math.floor(d / 7.5) * 7.5; }
+  };
+  var tday = $('tday'), X = function (d) { return 44 + d / days * 340; }, Y = function (v) { return 150 - v / price * 128; };
+  function terms() {
+    var shape = shapes[$('shapes').getAttribute('data-state')] || shapes.steady, points = [], before = null;
+    for (var i = 0; i <= 600; i++) { var d = i / 20, v = d >= days ? price : shape(d);
+      if (before !== null && Math.abs(v - before) > 0.2) points.push(X(d).toFixed(1) + ',' + Y(before).toFixed(1));
+      if (before === null || Math.abs(v - before) > 0.2 || i % 10 === 0) points.push(X(d).toFixed(1) + ',' + Y(v).toFixed(1));
+      before = v; }
+    $('t-line').setAttribute('points', points.join(' '));
+    $('t-area').setAttribute('points', points.join(' ') + ' 384,150 44,150');
+    var at = Number(tday.value), earned = at >= days ? price : shape(at), back = price - earned;
+    tday.style.setProperty('--p', (at / days * 100).toFixed(2) + '%');
+    $('tday-label').textContent = 'After ' + at + ' of ' + days + ' days';
+    $('t-pin').setAttribute('x1', X(at).toFixed(1)); $('t-pin').setAttribute('x2', X(at).toFixed(1));
+    $('t-dot').setAttribute('cx', X(at).toFixed(1)); $('t-dot').setAttribute('cy', Y(earned).toFixed(1));
+    $('t-earned').textContent = earned.toFixed(2); $('t-back').textContent = back.toFixed(2);
+    $('t-pe').setAttribute('stroke-width', (2 + 22 * earned / price).toFixed(1)); $('t-py').setAttribute('stroke-width', (2 + 22 * back / price).toFixed(1));
+  }
+  tday.addEventListener('input', terms);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-switch]'), function (box) {
+    box.addEventListener('click', function (event) { var b = event.target.closest('[data-set]'); if (b) apply(box, b.getAttribute('data-set')); });
+    apply(box, box.getAttribute('data-state'));
+  });
+})();
+</script>
+</body>
+</html>

@@ -23,10 +23,10 @@
     }
   },
   "files": {
-    "index.html": "a301b7285e373953cce5a45c2bddf46e1549c237c4af20c8e4bc66c4453fe90b",
+    "index.html": "f267ef0208eb71ef0599c070fb1adf2444c433355ff22270a432cd677165d859",
     "app.html": "c90b18c8a29c69767ba0bb284d30e01121494cca0757f79e5ad71319f90354f0",
     "exit.html": "eb8b8d533b9a430b0ab92f6d85b9492bcd74eb38f3077271b19137512c13ef3a",
-    "app.js": "8215b534ca6510eaab16231220cced1e57ef0c6934485504fd00c0c7a0982deb",
-    "style.css": "df58a253d9e3f6e5de60c7083edb710213efca6e9f72fddc71da39cfbd66c9f0"
+    "app.js": "adef2bd70a40feb58e1b061cc8d0852eeed9d6e55004d3800a81e876ff8a89b0",
+    "style.css": "2d686a0f586a91ed8ba5f5c05a9dbef39b20d9c21156b64d36eb614b24436a21"
   }
 }

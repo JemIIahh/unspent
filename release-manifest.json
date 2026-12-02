@@ -9,8 +9,8 @@
       "symbol": "OKB",
       "decimals": 18
     },
-    "contract": "0x61dd2F10Ef160be826544aAFE738391A94Fc98b3",
-    "contractCodeHash": "0x0d92654b1032bbbb40ebea29386f2772c72d1c37fcf19c78851103c2b27cfc83",
+    "contract": "0xb5B0250253c28e2C852a36AF1A5a0e2b03c4Da73",
+    "contractCodeHash": "0x3b07a46e51f521427a4e03b202c53f4510ba38bc8b4584e8a1de2fb3bb96bf9c",
     "token": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
     "tokenCodeHash": "0x4d9be648c5bf39973670d9f8b481d5d0b971e6a2db2deccc6b98cde21c5dd83e",
     "decimals": 6,
@@ -19,14 +19,14 @@
     "exampleTermsCircuit": 11,
     "examplePlan": {
       "id": 1,
-      "terms": "Unspent demo membership\nOne day of access for 0.30 USD₮0, on X Layer. No renewal.\nThe refund terms are TapeOut circuit #11. Leave within the first 5 hours 36 minutes and everything comes back. After that the merchant keeps what the time used has earned, and never less than 0.049963 USD₮0.\nA demonstration plan: it unlocks nothing of value."
+      "terms": "Unspent demo membership\nOne day of access for 0.30 USD₮0, on X Layer. It renews only if you ask for it.\nThe refund terms are TapeOut circuit #11. On your first membership, leave within the first 5 hours 36 minutes and everything comes back. After that, and on any later or renewed membership, the merchant keeps what the time used has earned, and never less than 0.049963 USD₮0.\nA demonstration plan: it unlocks nothing of value."
     }
   },
   "files": {
-    "index.html": "f267ef0208eb71ef0599c070fb1adf2444c433355ff22270a432cd677165d859",
+    "index.html": "466625e403666406ec31c658898235d2603418db69bbd8e5350cd5883820eaad",
     "app.html": "c90b18c8a29c69767ba0bb284d30e01121494cca0757f79e5ad71319f90354f0",
     "exit.html": "eb8b8d533b9a430b0ab92f6d85b9492bcd74eb38f3077271b19137512c13ef3a",
-    "app.js": "adef2bd70a40feb58e1b061cc8d0852eeed9d6e55004d3800a81e876ff8a89b0",
-    "style.css": "2d686a0f586a91ed8ba5f5c05a9dbef39b20d9c21156b64d36eb614b24436a21"
+    "app.js": "4432f937f4bf6f115ed1b54b3708a64f2e94b079a2f6f70c245d43fbe91ad2be",
+    "style.css": "ac005ebe6045e0b4d05318ed532594ad9c2edf38e8650c03cba8bf31f2d2846f"
   }
 }

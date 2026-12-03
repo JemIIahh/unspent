@@ -252,6 +252,33 @@ aside .balance{margin-top:14px}
 .split p{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .split p:last-child{text-align:right}
 .split strong{display:block;margin-top:2px;font-size:26px;letter-spacing:-.03em;text-transform:none;color:var(--text);font-variant-numeric:tabular-nums}
+/* ---------- invoices: the sheet is the one white thing on the page ---------- */
+.sheet{margin-top:20px;padding:24px;border-radius:14px;background:#fff;color:#000}
+.sheet dl{display:grid;gap:0}
+.sheet dl div{display:grid;grid-template-columns:5.5ch 1fr;gap:14px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.sheet dt{color:#6b6b6b;font-size:14px}
+.sheet dd{font-weight:600;overflow-wrap:anywhere}
+.sheet .blank{font-weight:400;color:#a3a3a3}
+.sheet-total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sheet-total strong{font-size:clamp(34px,5vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sheet-total span{color:#404040;font-size:15px}
+.sheet-rule{margin-top:14px;font-size:15px;line-height:1.45;max-width:44ch}
+.sheet-note{margin-top:12px;font-size:12.5px;line-height:1.5;color:#6b6b6b}
+.sheet-note .mono-inline{font-size:12px;color:#404040}
+.sheet .dots{margin-top:18px}
+.sheet .dots circle{fill:#000;stroke:#9a9a9a}
+.sheet .dots circle[fill-opacity^="1"]{stroke:#000}
+.l-sheet{margin-top:0}
+.l-sheet + .l-pick{margin-top:22px}
+#invoice-preview + .fine{margin-top:20px}
+.invoice-list li{align-items:flex-start}
+.inv-main{display:grid;gap:6px}
+.inv-main .dots{max-width:300px;margin:4px 0}
+.invoice-list .plan-act{flex-wrap:wrap;justify-content:flex-end}
+.qr-box{flex:1 1 100%;display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.qr{flex:none;width:176px;height:176px;border-radius:10px}
+.qr-box > div{flex:1 1 240px;min-width:0}
+.qr-box .fine{margin-top:0}
 .steps{margin-top:18px;counter-reset:n}
 .steps li{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);counter-increment:n}
 .steps li::before{content:counter(n);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);font-weight:600;font-size:14px}
@@ -363,6 +390,7 @@ aside .balance{margin-top:14px}
   .l-limits,.l-board{grid-template-columns:1fr}
   .mode-tag{display:none}
   .tabs button,.seg button{padding:0 10px;font-size:13.5px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:24px}
   .caption{font-size:16.5px}
   .top-actions .btn.quiet{display:none}
 }

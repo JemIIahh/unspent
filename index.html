@@ -5,7 +5,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#8a8a8a" stroke-width="1.6"><circle cx="5" cy="5" r="3"/><circle cx="13" cy="5" r="3"/><circle cx="21" cy="5" r="3"/></g><g fill="#fff"><circle cx="5" cy="13" r="3.4"/><circle cx="13" cy="13" r="3.4"/><circle cx="21" cy="13" r="3.4"/><circle cx="5" cy="21" r="3.4"/><circle cx="13" cy="21" r="3.4"/><circle cx="21" cy="21" r="3.4"/></g></svg>Unspent</a>
-  <nav class="toplinks" aria-label="Main"><a href="#how">How it works</a><a href="#terms">The terms</a><a href="#merchants">For merchants</a></nav>
+  <nav class="toplinks" aria-label="Main"><a href="#how">How it works</a><a href="#terms">The terms</a><a href="#merchants">For merchants</a><a href="#invoices">Invoices</a></nav>
   <div class="top-actions"><a class="btn quiet" href="app.html?preview=1">Example</a><a class="btn" href="app.html?connect=1">Connect wallet</a></div>
 </header>
 <main id="main">
@@ -115,8 +115,25 @@
         <div><p><strong>Paid upfront, day 10.</strong> All 30 are yours, and every refund is a favour.</p><svg class="dots small" id="m-old" viewBox="0 0 300 10" aria-hidden="true"></svg></div>
         <div><p><strong>With Unspent, day 10.</strong> 10 are yours, and the refund is one customers can check.</p><svg class="dots small" id="m-new" viewBox="0 0 300 10" aria-hidden="true"></svg></div>
       </div>
-      <p class="caption">You earn as time passes, and members who switch renewal on roll into their next period by themselves.</p>
+      <p class="caption">You are paid as time is used, not upfront, and you give up the unused part if a member leaves. In return you offer a refund customers can verify, with a minimum that is yours whatever happens.</p>
       <div class="l-cta"><a class="btn quiet" href="merchant.html">See a merchant’s site</a><a class="btn quiet" href="app.html?preview=1&amp;view=merchant">Create an example plan</a></div>
+    </div>
+  </div></section>
+
+  <section class="l-band" id="invoices"><div class="l-wrap l-two">
+    <div>
+      <h2>Send an invoice your client can end early.</h2>
+      <p class="caption">A retainer, a rental, a term of teaching. You are paid as the days pass. If the client stops, the unused part goes straight back to them.</p>
+      <div class="l-cta"><a class="btn quiet" href="app.html?preview=1&amp;view=invoice">Write an example invoice</a></div>
+    </div>
+    <div>
+      <div class="sheet l-sheet">
+        <dl><div><dt>From</dt><dd>Studio North</dd></div><div><dt>To</dt><dd>Acme Ltd</dd></div><div><dt>For</dt><dd>March retainer</dd></div></dl>
+        <p class="sheet-total"><strong>300</strong><span>for 30 days of service</span></p>
+        <svg class="dots small" id="i-dots" viewBox="0 0 300 10" aria-hidden="true"></svg>
+        <p class="sheet-rule" id="i-say" role="status" aria-live="polite"></p>
+      </div>
+      <label class="scrub l-pick" for="iday"><span id="iday-label">Acme ends it on day 10</span><input id="iday" type="range" min="0" max="30" step="1" value="10"></label>
     </div>
   </div></section>
 
@@ -244,6 +261,16 @@
 
   // For merchants: two rows of thirty.
   field($('m-old'), 30, 30, 10, 4); fill($('m-old'), 30); field($('m-new'), 30, 30, 10, 4); fill($('m-new'), 10);
+
+  // An invoice: the same dots, on the sheet of paper it would be.
+  var iday = $('iday'); field($('i-dots'), 30, 30, 10, 4);
+  function invoice() {
+    var d = Number(iday.value);
+    iday.style.setProperty('--p', (d / 30 * 100).toFixed(2) + '%'); fill($('i-dots'), d);
+    $('iday-label').textContent = d >= 30 ? 'Acme stays all 30 days' : 'Acme ends it on day ' + d;
+    $('i-say').textContent = d >= 30 ? 'All 300 is Studio North’s.' : d === 0 ? 'All 300 goes straight back to Acme.' : 'Studio North keeps ' + d * 10 + '. ' + (300 - d * 10) + ' goes straight back to Acme.';
+  }
+  iday.addEventListener('input', invoice); invoice();
 
   each(document.querySelectorAll('.stage'), stageBuild);
   each(document.querySelectorAll('[data-switch]'), function (box) {

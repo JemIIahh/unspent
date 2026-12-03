@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><title>Ledger Desk | An invoice checker, sold through Unspent</title><meta name="description" content="Total your invoices by currency and catch repeated invoice numbers. A working example of a tool sold as an Unspent membership."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"><script defer src="merchant.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="merchant.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 6h16M5 13h16M5 20h9"/></g></svg>Ledger Desk</a><span class="mode-tag">A merchant’s site, built on Unspent</span><div class="top-actions"><button id="sign-in" class="secondary">Connect wallet</button></div></header>
+<main id="main" class="main"><div class="heading"><div><h1>Check the numbers.<br>Catch the duplicates.</h1><p class="lead">Paste invoice rows. Get a total for each currency and every repeated invoice number.</p></div></div>
+<p id="environment" class="fine"></p>
+<div class="workspace"><section class="panel"><h2>Your invoice rows</h2><div class="field"><label for="invoice-csv">invoice, currency, amount</label><textarea id="invoice-csv" rows="8" spellcheck="false">invoice,currency,amount
+INV-101,USD,125.50
+INV-102,USD,74.50
+INV-101,USD,125.50
+INV-103,EUR,80.00</textarea></div><p class="fine">Up to 500 rows, two decimal places, no quoted fields. Nothing is saved or sent anywhere.</p>
+<div class="action-area"><button id="analyze" disabled>Check invoices</button></div><div id="message" role="status" aria-live="polite" class="fine"></div><section id="result" class="history" aria-live="polite" hidden></section></section>
+<aside><section class="panel gate" id="gate"><div class="gate-head"><svg class="locked" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><svg class="unlocked" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.5-2"/></svg><div><h2 id="gate-state">Locked</h2><p class="fine" id="gate-line">Members only.</p></div></div>
+<p id="offer" class="money-label"></p><div class="action-area"><a class="btn" id="subscribe" href="app.html">Become a member</a></div><div id="wallets" class="wallet-list"></div><p class="fine"><a id="exit" href="exit.html">Leave, and take back what you haven’t used</a></p></section>
+<div class="side-note"><p id="caveat">A membership pays for ongoing access to this tool. A report you have already seen cannot be taken back.</p></div></aside></div>
+<footer class="footer"><span>Ledger Desk is an example, not a business. <a href="index.html">How Unspent works</a></span><a href="app.html?view=merchant">Sell your own tool this way</a></footer></main></body></html>

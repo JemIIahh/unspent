@@ -12,4 +12,4 @@ This repository holds only the built site that the address above serves. It is a
 | TapeOut processor | `0xB00f10BB4b2f32c561BF90e205e543d0a2395971` |
 | Terms circuit | #11 on that processor |
 | Token | USD₮0, `0x779Ded0c9e1022225f8E0630b35a9b54bE713736` |
-| Example plan | #1 in the contract |
+| Example plan | #2 in the contract |

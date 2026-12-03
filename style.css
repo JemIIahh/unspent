@@ -57,7 +57,8 @@ details.words{padding-top:16px;border-top:1px solid var(--line)}
 .tabs button,.seg button{min-height:38px;padding:0 16px;border:0;background:none;color:var(--soft);font-weight:500;font-size:14.5px}
 .tabs button:hover,.seg button:hover{background:none;color:var(--text)}
 .tabs button[aria-current=page],.tabs button[aria-current=page]:hover,.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:#fff;color:#000;font-weight:600}
-.top-actions,.topbar > .mode-tag{grid-column:3;justify-self:end}
+.top-actions{grid-column:3;justify-self:end}
+.topbar > .mode-tag{grid-column:2;justify-self:center}
 .top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .top-actions button,.top-actions .btn,.top-actions .btn:hover{min-height:40px;padding:0 18px;font-size:14.5px}
 .mode-tag{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--soft)}
@@ -194,6 +195,19 @@ aside .balance{margin-top:14px}
 #invoice-csv,#embed-code{font-family:var(--mono);font-size:13.5px}
 .footer{margin-top:44px;padding:20px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
 
+/* Ledger Desk: the lock on a merchant's tool */
+.gate-head{display:flex;gap:16px;align-items:center}
+.gate-head svg{width:44px;height:44px;flex:none;fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gate .unlocked{display:none}
+.gate.open .locked{display:none}
+.gate.open .unlocked{display:block;stroke:#fff}
+.gate h2{font-size:26px}
+.gate .fine{margin-top:4px}
+.gate .money-label{margin-top:18px;color:var(--soft)}
+.gate .wallet-list:empty{display:none}
+#result h2{margin-bottom:8px}
+#result p{margin-top:6px;font-size:15.5px;color:var(--text)}
+#result p:last-child{color:var(--soft);font-size:14px}
 /* dialogs */
 .review-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:5}
 .review{background:var(--deck);border:1px solid var(--line-2);border-radius:28px;padding:28px;width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto}
@@ -334,7 +348,8 @@ aside .balance{margin-top:14px}
   .workspace,.l-hero,.l-versus,.l-split,.l-split.flip,.l-two,.integrate{grid-template-columns:1fr}
   .l-limits{grid-template-columns:1fr 1fr}
   .topbar{grid-template-columns:1fr auto}
-  .top-actions,.topbar > .mode-tag{grid-column:2}
+  .top-actions{grid-column:2}
+  .topbar > .mode-tag{display:none}
   .tabs{grid-column:1/-1;grid-row:2;justify-self:stretch;display:flex;justify-content:space-between}
   .toplinks{display:none}
   .tabs button{flex:1 1 auto}
